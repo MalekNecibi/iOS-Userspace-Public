@@ -31,7 +31,7 @@ alias nclip="{ tr -d '\n' | clip ; echo>>/dev/tty; } "
 
 alias __='2>/dev/null '
 alias _='2> >(>&2 grep -v -e "^SubstituteLog: ") '
-alias _pbpaste='{ pbpaste 2>/dev/null ; } '
+alias _pbpaste='{ pbpaste 2>/dev/null ; echo ; } '
 alias _find='2>/dev/null find '
 
 hist(){ fc -ln -1 | sed '1 s/^\s*//'; }
@@ -82,6 +82,10 @@ fsstate(){
 alias plutil='2>&1 plutil '
 ## plutil() { if [[ "$*" == *"-show"* ]]; then command 2>&1 plutil "$@"; else command plutil "$@"; fi; }
 
+alias strings_='LC_ALL=C grep --color=never -h -ao "[[:print:]]\{4,\}" -- '
+strings__(){ LC_ALL=C grep --color=never -h -ao "[[:print:]]\{4,\}" -- "$@" ;} 
+
+
 alias newlines='{ sed G; }'
 
 alias vib='{ activator send libactivator.system.vibrate ; sleep 0.5 ; } '
@@ -97,6 +101,8 @@ alias sc='springcuts'
 notify(){ springcuts -r "Notification" -p "$*"; }
 
 alias got=git
+
+alias ps_all='ps -eo %cpu,%mem,acflag,acflg,args,blocked,comm,command,cpu,cputime,etime,f,flags,gid,group,inblk,inblock,jobc,ktrace,ktracep,lim,login,logname,lstart,majflt,minflt,msgrcv,msgsnd,ni,nice,nivcsw,nsignals,nsigs,nswap,nvcsw,nwchan,oublk,oublock,p_ru,paddr,pagein,pcpu,pending,pgid,pid,pmem,ppid,pri,pstime,putime,re,rgid,rgroup,rss,ruid,ruser,sess,sig,sigmask,sl,start,stat,state,stime,svgid,svuid,tdev,time,tpgid,tsess,tsiz,tt,tty,ucomm,uid,upr,user,usrpri,utime,vsize,vsz,wchan,wq,wqb,wql,wqr,xstat '
 
 color(){ prevapp ; springcuts -r "Quick Color Kill" -w ; activator send switch-off.com.PS.GrayscaleFS ; springcuts -r _schedule -p '{"Minutes":'"${1:-30}"',"Shortcut":"Grayscale"}'; }
 
